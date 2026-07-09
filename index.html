@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Traffic Management System</title>
+
+<style>
+body{
+    font-family:Arial,sans-serif;
+    background:#f2f2f2;
+}
+
+.container{
+    width:400px;
+    margin:30px auto;
+    background:#fff;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px gray;
+}
+
+h2{
+    text-align:center;
+}
+
+input,select{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    background:green;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+button:hover{
+    background:darkgreen;
+}
+
+hr{
+    margin:20px 0;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h2>User Registration</h2>
+
+<input type="text" id="regName" placeholder="Full Name">
+<input type="email" id="regEmail" placeholder="Email">
+<input type="text" id="regUsername" placeholder="Username">
+<input type="password" id="regPassword" placeholder="Password">
+
+<select id="regRole">
+<option value="">Select Role</option>
+<option>Admin</option>
+<option>Traffic Operator</option>
+</select>
+
+<button onclick="register()">Register</button>
+
+<hr>
+
+<h2>User Login</h2>
+
+<input type="text" id="loginUsername" placeholder="Username">
+<input type="password" id="loginPassword" placeholder="Password">
+
+<button onclick="login()">Login</button>
+
+<p id="message"></p>
+
+</div>
+
+<script>
+
+function register(){
+
+let user={
+name:document.getElementById("regName").value,
+email:document.getElementById("regEmail").value,
+username:document.getElementById("regUsername").value,
+password:document.getElementById("regPassword").value,
+role:document.getElementById("regRole").value
+};
+
+let users=JSON.parse(localStorage.getItem("users"))||[];
+
+users.push(user);
+
+localStorage.setItem("users",JSON.stringify(users));
+
+document.getElementById("message").innerHTML="Registration Successful!";
+}
+
+function login(){
+
+let username=document.getElementById("loginUsername").value;
+let password=document.getElementById("loginPassword").value;
+
+let users=JSON.parse(localStorage.getItem("users"))||[];
+
+let user=users.find(u=>u.username===username && u.password===password);
+
+if(user){
+
+document.getElementById("message").innerHTML=
+"Welcome "+user.name+" ("+user.role+")";
+
+}else{
+
+document.getElementById("message").innerHTML=
+"Invalid Username or Password";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
